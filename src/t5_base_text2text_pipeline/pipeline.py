@@ -336,8 +336,13 @@ class T5BaseText2TextPipeline:
 
         resolved_device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
         tokenizer = T5TokenizerFast.from_pretrained(location, trust_remote_code=False, **kwargs)
+        # transformers 5.x defaults T5 to sdpa; 4.57.6 ran eager, and eager gives bit-equal outputs on CPU.
         model = T5ForConditionalGeneration.from_pretrained(
-            location, dtype=torch.float32, trust_remote_code=False, **kwargs
+            location,
+            dtype=torch.float32,
+            trust_remote_code=False,
+            attn_implementation="eager",
+            **kwargs,
         )
         model = model.to(resolved_device).eval()
         eos_id, pad_id = model.config.eos_token_id, model.config.pad_token_id
