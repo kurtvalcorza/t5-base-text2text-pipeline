@@ -108,7 +108,7 @@ The pipeline must not be used for surveillance, profiling or social scoring — 
 - `model.safetensors` SHA-256: `a90903540cc02cbeb7ff9f823f1a80eb778c7e22426a0e620b01c77a5ec8f5b4` (891646390 bytes)
 - `config.json` SHA-256: `46dd7cb62d29c81fb551e0ef1ea274c24a46ba441eeb948897706252933df033` (1208 bytes)
 - `spiece.model` SHA-256: `d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86` (791656 bytes; byte-identical to the `t5-small` snapshot's)
-- Weight format: SafeTensors; loader `T5ForConditionalGeneration.from_pretrained(<verified dir>, dtype=torch.float32, local_files_only=True, trust_remote_code=False)` with `T5TokenizerFast` from the same directory (built from `tokenizer.json`; no `tokenizer_config.json` in this snapshot)
+- Weight format: SafeTensors; loader `T5ForConditionalGeneration.from_pretrained(<verified dir>, dtype=torch.float32, attn_implementation="eager", local_files_only=True, trust_remote_code=False)` with `T5TokenizerFast` (on transformers 5.x the same class as `T5Tokenizer`) from the same directory (built from `tokenizer.json`; no `tokenizer_config.json` in this snapshot)
 
 ## Input/output contract
 
